@@ -1,0 +1,6 @@
+{
+  "name": "Niebla de Guerra & Mapas en Bucle",
+  "description": "Suite táctica instalable para PC y móvil: tablero con niebla de guerra, pantalla de TV por HDMI, trampas, iconos, capas y creador de mapas animados en bucle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
