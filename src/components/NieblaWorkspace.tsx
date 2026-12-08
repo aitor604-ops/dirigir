@@ -3199,7 +3199,20 @@ export function NieblaWorkspace({
       if (E.view.s <= 0 || ((prevW === 0 || prevH === 0) && E.autoFit)) {
         fitView(E.lastFitMode);
       } else {
-        E.fitS = Math.min(E.W / E.iw, E.H / E.ih);
+        const prevFitS = prevW > 0 && prevH > 0 ? Math.min(prevW / E.iw, prevH / E.ih) : E.fitS;
+        const nextFitS = Math.min(E.W / E.iw, E.H / E.ih);
+        const prevCx = prevW > 0 ? (prevW / 2 - E.view.x) / E.view.s : E.iw / 2;
+        const prevCy = prevH > 0 ? (prevH / 2 - E.view.y) / E.view.s : E.ih / 2;
+        E.fitS = nextFitS;
+        if (E.autoFit) {
+          fitView(E.lastFitMode);
+          return;
+        }
+        if (prevFitS > 0 && nextFitS > 0) {
+          E.view.s = E.view.s * (nextFitS / prevFitS);
+        }
+        E.view.x = E.W / 2 - prevCx * E.view.s;
+        E.view.y = E.H / 2 - prevCy * E.view.s;
         syncZoom();
       }
     }
@@ -6601,7 +6614,7 @@ export function NieblaWorkspace({
       {/* PC RIGHT DOCKED UTILITY PANELS (open alongside the right icon toolbar) */}
       {!isTele && deviceMode === 'pc' && pcMenuPanel === 'brush' && (
         <aside
-          className="w-[330px] lg:w-[360px] shrink-0 border-l border-[#2b3140] bg-[#151821] flex flex-col h-full overflow-hidden px-4 pt-3 pb-4"
+          className="absolute top-0 bottom-0 right-[78px] z-30 w-[330px] lg:w-[360px] max-w-[calc(100%-78px)] border-l border-[#2b3140] bg-[#151821] shadow-[-12px_0_32px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden px-4 pt-3 pb-4"
           aria-label="Menú de revelar y pincel"
         >
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#2b3140] shrink-0">
@@ -6749,7 +6762,7 @@ export function NieblaWorkspace({
 
       {!isTele && deviceMode === 'pc' && pcMenuPanel === 'map' && (
         <aside
-          className="w-[330px] lg:w-[360px] shrink-0 border-l border-[#2b3140] bg-[#151821] flex flex-col h-full overflow-hidden px-4 pt-3 pb-4"
+          className="absolute top-0 bottom-0 right-[78px] z-30 w-[330px] lg:w-[360px] max-w-[calc(100%-78px)] border-l border-[#2b3140] bg-[#151821] shadow-[-12px_0_32px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden px-4 pt-3 pb-4"
           aria-label="Menú de mapas y capas"
         >
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#2b3140] shrink-0">
@@ -7168,7 +7181,7 @@ export function NieblaWorkspace({
 
       {!isTele && deviceMode === 'pc' && pcMenuPanel === 'tv' && (
         <aside
-          className="w-[330px] lg:w-[360px] shrink-0 border-l border-[#2b3140] bg-[#151821] flex flex-col h-full overflow-hidden px-4 pt-3 pb-4"
+          className="absolute top-0 bottom-0 right-[78px] z-30 w-[330px] lg:w-[360px] max-w-[calc(100%-78px)] border-l border-[#2b3140] bg-[#151821] shadow-[-12px_0_32px_rgba(0,0,0,0.55)] flex flex-col overflow-hidden px-4 pt-3 pb-4"
           aria-label="Menú de tele y proyección"
         >
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#2b3140] shrink-0">

@@ -48,7 +48,7 @@ export function GridPopover({
       className={
         deviceMode === 'mobile'
           ? 'fixed inset-x-0 bottom-0 z-40 rounded-t-3xl border-t border-[#2b3140] bg-[#151821] p-5 pb-8 shadow-2xl max-h-[82vh] overflow-y-auto'
-          : 'w-[340px] lg:w-[380px] shrink-0 border-l border-[#2b3140] bg-[#151821] flex flex-col h-full overflow-y-auto px-4 pt-3 pb-4'
+          : 'absolute top-0 bottom-0 right-[78px] z-30 w-[340px] lg:w-[380px] max-w-[calc(100%-78px)] border-l border-[#2b3140] bg-[#151821] shadow-[-12px_0_32px_rgba(0,0,0,0.55)] flex flex-col overflow-y-auto px-4 pt-3 pb-4'
       }
       role="dialog"
       aria-label="Cuadrícula"
